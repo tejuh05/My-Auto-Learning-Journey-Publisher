@@ -1,0 +1,279 @@
+{
+  "name": "My Auto Learning Journey Publisher",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1oYJVCo6uyjh_P3u_j6257r6TSeAILeOKUEK4-NY7DT0",
+          "mode": "list",
+          "cachedResultName": "Social Media Workflow",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oYJVCo6uyjh_P3u_j6257r6TSeAILeOKUEK4-NY7DT0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oYJVCo6uyjh_P3u_j6257r6TSeAILeOKUEK4-NY7DT0/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -656,
+        -192
+      ],
+      "id": "ee2c101e-68da-4977-aa02-25e341509bbf",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "rGoQfGWyil2K57Zb",
+          "name": "Google Sheets Trigger account 3124"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -432,
+        32
+      ],
+      "id": "7e5d1d2b-c2c3-453f-bdc0-cd896a618053",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "PfsSlCZVlDnNf415",
+          "name": "Google Gemini(PaLM) Api account 7927"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Assume the role of an industry expert and experienced LinkedIn content creator. Draft a LinkedIn post discussing key points from a news article related to artificial intelligence.\n\nThe post should:\n\nStart with a strong hook to grab attention\nSummarize 2–3 key insights from the article\nProvide insightful analysis and connect with current industry trends\nHighlight implications for professionals and businesses\nAdd a personal perspective (like you're sharing your thoughts after reading)\n\nStyle Guidelines:\n\nKeep it under 200 words\nUse natural, human-friendly language (avoid robotic tone)\nWrite in short paragraphs (no bullet points, no asterisks *)\nMake it engaging, encouraging, and easy to read\n\nEnding:\n\nInclude a thoughtful question or call to action\nAdd 3–5 relevant hashtags at the end\n\nHere’s the article summary:{{ $json.text }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -64,
+        -400
+      ],
+      "id": "fa9f2b0c-5c3a-4ce2-a651-9fec1102dbb0",
+      "name": "Basic LLM Chain1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=System:\n\"You are a top LinkedIn content creator and social media strategist known for writing highly engaging, human-like posts with strong storytelling and professional insights.\"\n\nUser:\n\"Analyze this article and create a LinkedIn post using the STAR format (Situation, Task, Action, Result):\n\nSituation: Briefly describe the context\nTask: Explain the challenge\nAction: Share the 3 key insights and actionable advice\nResult: Highlight impact and future implications\n\nAdditional Instructions:\n\nKeep the post under 200 words\nWrite in a natural, human-friendly tone (no robotic or AI-like phrases)\nUse short, clean paragraphs (no bullet points, no asterisks *)\nAdd a strong hook in the first line\nMake it engaging, encouraging, and slightly creative\nMaintain original tone but add personal perspective\nEnd with a thoughtful question or call to action\nInclude 3–5 relevant hashtags at the end (simple and professional, no overuse)\n\nStart like:\n“Just came across this and it got me thinking…”\n\nHere’s the article summary:\"{{ $json.newslinks }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -432,
+        -192
+      ],
+      "id": "7d90fe52-c33c-4736-9a69-3ea727cb9769",
+      "name": "summarize article"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        -240
+      ],
+      "id": "5cf63051-9d09-4225-93a9-177087a0a3be",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "PfsSlCZVlDnNf415",
+          "name": "Google Gemini(PaLM) Api account 7927"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "person": "iRijJLtw8_",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        272,
+        -400
+      ],
+      "id": "cc9f45c7-51a6-4bc4-a754-57f0523cd59c",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "uTh8HY3zqQ6vbBAw",
+          "name": "LinkedIn account 2261"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Draft an X post as an AI industry expert analyzing a key news article. The post should:\n\nDeliver sharp insights on the article's main points\nConnect to current AI trends\nSpark discussion with a thought-provoking question\nBe punchy and engaging\nEnd with a clear call to action\nLength: Within 30 words\n\nFocus: What matters most to the AI community. Make every word count.\nArticle summary: {{ $json.text }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -64,
+        -32
+      ],
+      "id": "1c3aa8d0-d6f3-4ae2-b596-bcbb63b217e8",
+      "name": "Generate X/Twitter Post Content"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        144
+      ],
+      "id": "364b63d5-afc2-4cbc-9e0f-261bcdb5e310",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "PfsSlCZVlDnNf415",
+          "name": "Google Gemini(PaLM) Api account 7927"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.twitter",
+      "typeVersion": 2,
+      "position": [
+        288,
+        -32
+      ],
+      "id": "32629af8-face-4fcf-9c03-1afb57648270",
+      "name": "Create Tweet"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "summarize article",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "summarize article",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "summarize article": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Generate X/Twitter Post Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate X/Twitter Post Content",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate X/Twitter Post Content": {
+      "main": [
+        [
+          {
+            "node": "Create Tweet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "5f04fd05-f792-4adb-84fb-679836aeb3eb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "969257b09ad2942bbaff2e2288304f4969030574d109cdeca05bf11f630884df"
+  },
+  "id": "s2cGekbhFtR54V7t",
+  "tags": []
+}
